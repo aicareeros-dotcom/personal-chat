@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070914"><title>VYBECHAT — Your private space</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#070914;--panel:#101426;--panel2:#171d34;--line:#29304b;--ink:#f5f7ff;--muted:#929bb8;--violet:#9b6bff;--cyan:#46e4ff;--pink:#ff62c7}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 8%,#30205b 0,transparent 34%),radial-gradient(ellipse at 88% 90%,#123d57 0,transparent 32%),#070914;background-attachment:fixed}
+button,input{font:inherit}
+button{border:1px solid #ffffff18;border-radius:13px;padding:12px 16px;color:white;background:linear-gradient(110deg,#8755f6,#5c7cff);font-weight:700;cursor:pointer;box-shadow:0 8px 24px #7654ed38;transition:transform .2s,filter .2s}
+button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+input{border:1px solid #343b59;border-radius:13px;padding:13px 14px;width:100%;outline:none;color:#fff;background:#0b1020;transition:border .2s,box-shadow .2s}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #46e4ff18}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}
+#auth{position:relative;isolation:isolate;overflow:hidden;width:min(92vw,490px);margin:5.5vh auto;padding:34px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#171b32eF,#0c1021f2);box-shadow:0 30px 100px #0009,0 0 70px #8755f622;backdrop-filter:blur(22px);animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+#auth:before,#auth:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(3px);pointer-events:none}
+#auth:before{width:230px;height:230px;right:-100px;top:-120px;background:radial-gradient(circle,#a56aff77,transparent 68%);animation:float 7s ease-in-out infinite}
+#auth:after{width:190px;height:190px;left:-100px;bottom:-100px;background:radial-gradient(circle,#35dfff55,transparent 70%);animation:float 9s ease-in-out infinite reverse}
+.brandmark{display:flex;align-items:center;gap:11px;margin-bottom:28px}
+.brandicon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#9b6bff,#42dfff);box-shadow:0 8px 30px #8a62ff55}
+.brandname{font-size:15px;font-weight:900;letter-spacing:2.8px}.brandname span{color:var(--cyan)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #8d6bff55;border-radius:99px;background:#8d6bff14;color:#c9b5ff;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:#55f2b0;box-shadow:0 0 12px #55f2b0}
+#auth h1{font-size:clamp(35px,8vw,52px);line-height:1.02;letter-spacing:-2.5px;margin:19px 0 12px;font-weight:900}
+#auth h1 em{font-style:normal;background:linear-gradient(95deg,#c59bff 5%,#58e7ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-intro{color:#a8b0cb;font-size:14px;line-height:1.65;margin:0 0 24px;max-width:370px}
+.field{margin:14px 0}.field label{display:block;font-size:11px;color:#aeb7d3;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;margin:0 0 7px}
+#auth .auth-actions{display:flex;gap:10px;margin-top:18px}
+#auth .auth-actions button{flex:1;min-height:48px}
+#login{background:#ffffff0b;box-shadow:none;border:1px solid #ffffff25}
+#signup{background:linear-gradient(110deg,#965dff,#537dff)}
+#authmsg{min-height:18px;margin:15px 0 0;color:#b9c5e6}
+.auth-foot{display:flex;align-items:center;gap:8px;margin-top:24px;padding-top:17px;border-top:1px solid #ffffff14;color:#8993b2;font-size:11px}
+.wrap{width:min(1180px,96vw);height:min(92dvh,900px);min-height:560px;margin:4vh auto;border:1px solid #ffffff20;border-radius:25px;overflow:hidden;background:#0c1020;display:flex;flex-direction:column;box-shadow:0 30px 100px #0009,0 0 65px #46e4ff12;animation:rise .55s ease both}
+header{background:linear-gradient(105deg,#171a35,#121b32);border-bottom:1px solid var(--line);color:white;padding:14px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header strong{font-size:16px;letter-spacing:.4px}header .muted{color:#9da8c7}
+header button{background:#ffffff0c;box-shadow:none;border:1px solid #ffffff20;padding:9px 13px}
+.note{font-size:11px;color:#c8b5ff;background:#8c61ff12;border-bottom:1px solid #8c61ff30;padding:9px 14px}
+main{display:grid;grid-template-columns:340px 1fr;min-height:0;flex:1}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#0e1325}
+#searchbox{padding:15px;border-bottom:1px solid var(--line)}
+#searchbox input{font-size:13px}
+#searchbtn{width:100%;margin-top:8px}
+#searchresults{max-height:180px;overflow:auto}
+.userrow,.chatrow{padding:12px 14px;border-bottom:1px solid #ffffff0a;cursor:pointer;display:flex;gap:11px;align-items:center;transition:background .2s}
+.userrow:hover,.chatrow:hover,.chatrow.active{background:#202542}
+.avatar{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#8f5cff,#37cce8);color:white;display:grid;place-items:center;font-weight:900;flex-shrink:0;box-shadow:0 5px 18px #7756dc35}
+.rowtext{min-width:0;flex:1}.rowtext strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.rowtext small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatlist{overflow:auto;min-height:0}
+#chatarea{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 35%,#182142 0,transparent 60%),#0a0f1d}
+#chathead{padding:13px 16px;background:#141a2d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#chathead strong{font-size:14px}#chathead .muted{color:#8f9ab9}
+#messages{flex:1;overflow:auto;padding:20px;background-image:radial-gradient(#8d9bc00c .8px,transparent .8px);background-size:19px 19px}
+.msg{max-width:min(78%,560px);padding:11px 13px;margin:9px 0;border:1px solid #ffffff13;border-radius:16px 16px 16px 5px;background:#1a2138;color:#f5f7ff;box-shadow:0 5px 18px #0002;overflow-wrap:anywhere}
+.msg.mine{margin-left:auto;background:linear-gradient(135deg,#6542a8,#3e4e9b);border-color:#b69aff3b;border-radius:16px 16px 5px 16px}
+.msg img,.msg video{max-width:100%;max-height:300px;border-radius:10px;display:block}.msg audio{max-width:100%}
+.time{font-size:10px;color:#b3bdd9;text-align:right;margin-top:6px}
+.msg button{font-size:10px;padding:5px 8px;margin-top:7px;background:#ffffff14;box-shadow:none}
+#typing{height:22px;padding:2px 16px;color:#aab4d1;font-size:11px;background:#11172a}
+#composer{display:flex;gap:8px;align-items:center;padding:12px;background:#11172a;border-top:1px solid var(--line)}
+#composer input[type=text]{flex:1;min-width:0;background:#090e1d;border-radius:99px;padding:12px 17px}
+#composer button{padding:11px 14px}
+#composer label{color:#aeb8d8}
+#empty{margin:auto;text-align:center;color:#a0abc9;padding:28px;line-height:1.7}
+#backbtn{background:#ffffff12;box-shadow:none;border:1px solid #ffffff20}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-15px,18px)}}
+@media(min-width:681px) and (max-width:920px){
+ .wrap{width:98vw;height:94dvh;margin:3vh auto}
+ main{grid-template-columns:285px minmax(0,1fr)}
+ #messages{padding:15px}
+ #composer{gap:6px;padding:10px}
+ #composer button{padding:10px 12px}
+}
+@media(max-width:680px){
+ body{background:radial-gradient(ellipse at 20% 0%,#30205b 0,transparent 42%),#070914}
+ #auth{width:auto;margin:3.5vh 13px;padding:27px 22px;border-radius:25px}
+ #auth h1{font-size:43px}
+ .wrap{height:100dvh;min-height:0;max-height:none;width:100%;margin:0;border:0;border-radius:0}
+ main{display:block;min-height:0;position:relative}
+ aside{height:100%;width:100%;border-right:0}
+ #chatarea{display:none;height:100%;width:100%}
+ .wrap.chat-open aside{display:none}
+ .wrap.chat-open #chatarea{display:flex}
+ #searchbox{padding:13px}
+ .userrow,.chatrow{padding:12px}
+ .avatar{width:42px;height:42px}
+ #searchresults{max-height:180px}
+ .msg{max-width:90%}
+ #composer{gap:6px;padding:9px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ #composer button{padding:10px 12px}
+ #composer input[type=text]{font-size:16px;min-height:44px}
+ header{padding:12px 14px}
+ #backbtn{display:inline-block!important;margin-right:8px}
+ #chathead{gap:8px;padding:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<section id="auth">
+<div class="brandmark"><div class="brandicon">✦</div><div class="brandname">VYBE<span>CHAT</span></div></div>
+<div class="eyebrow"><i class="pulse"></i> YOUR SPACE. YOUR PEOPLE.</div>
+<h1>Talk beyond<br><em>the ordinary.</em></h1>
+<p class="auth-intro">A little more personal. A lot more you. Find your people, share moments and keep every conversation close.</p>
+<div class="field"><label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div>
+<div class="field"><label>Chat password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+<div class="field"><label>Your display name</label><input id="displayname" maxlength="40" placeholder="What should people call you?"></div>
+<div class="auth-actions"><button id="signup">Create account ↗</button><button id="login">Log in</button></div>
+<p id="authmsg" aria-live="polite"></p>
+<div class="auth-foot"><span>🔒</span> Private conversations · Made for your circle</div>
+</section>
+<div id="app" class="wrap hidden">
+<header><div><strong>✦ VYBECHAT</strong><div id="myemail" class="muted"></div></div><button id="logout" style="background:#ffffff25">Log out</button></header>
+<div class="note">Search uses an exact registered email address. Never share your email password; create a separate chat password.</div>
+<main>
+<aside>
+<div id="searchbox"><input id="usersearch" type="email" placeholder="Search exact email…"><button id="searchbtn" style="width:100%;margin-top:6px">Search people</button><div id="searchresults"></div><div id="searchmsg" class="muted"></div></div>
+<div style="padding:10px 12px;font-weight:650;font-size:13px">Your chats</div><div id="chatlist"></div>
+</aside>
+<section id="chatarea">
+<div id="chathead"><div style="display:flex;align-items:center;gap:8px"><button id="backbtn" class="hidden" style="display:none">←</button><div><strong id="partnername">Choose a chat</strong><div id="presence" class="muted">Search for a registered user to start</div></div></div><span class="muted">Private chat</span></div>
+<div id="messages"><div id="empty">Search a person's registered email address to start chatting.</div></div>
+<div id="typing"></div>
+<form id="composer" class="hidden">
+<label title="Attach photo/video" style="font-size:22px;cursor:pointer">＋<input id="file" type="file" accept="image/*,video/*" hidden></label>
+<button type="button" id="record" title="Record voice">🎙</button>
+<input id="text" type="text" placeholder="Type a message…" maxlength="4000" autocomplete="off">
+<button type="submit">➤</button>
+</form>
+</section></main></div>
+<script>
+(() => {
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY="YOUR_SUPABASE_PUBLISHABLE_KEY";
+const BUCKET="chat-media";
+const $=id=>document.getElementById(id);
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let me=null,active=null,partner=null,channel=null,typingTimer=null,recorder=null,chunks=[];
+const say=(id,s)=>$(id).textContent=s;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials=s=>(s||"?").trim().slice(0,1).toUpperCase();
+const time=s=>new Date(s).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+async function callRpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw error;return data;}
+async function signed(path){const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);if(error)throw error;return data.signedUrl;}
+async function refreshChats(){
+ const {data,error}=await db.from("conversation_participants").select("conversation_id,conversations(id,updated_at,conversation_participants(user_id,profiles(id,email,display_name,last_seen_at)))").eq("user_id",me.id);
+ if(error){console.error(error);return;}
+ const list=$("chatlist");list.replaceChildren();
+ for(const row of data||[]){
+  const c=row.conversations;if(!c)continue;
+  const other=(c.conversation_participants||[]).find(p=>p.user_id!==me.id)?.profiles;if(!other)continue;
+  const el=document.createElement("div");el.className="chatrow"+(active?.id===c.id?" active":"");
+  el.innerHTML=`<div class="avatar">${esc(initials(other.display_name||other.email))}</div><div class="rowtext"><strong>${esc(other.display_name||other.email)}</strong><small>${esc(other.email)}</small></div>`;
+  el.onclick=()=>openChat(c.id,other);list.append(el);
+ }
+}
+async function searchUser(){
+ const email=$("usersearch").value.trim().toLowerCase();$("searchresults").replaceChildren();say("searchmsg","");
+ if(!email||!email.includes("@")){say("searchmsg","Enter a complete email address.");return;}
+ try{
+  const users=await callRpc("search_users_by_email",{search_email:email});
+  if(!users?.length){say("searchmsg","No registered user found for this exact email.");return;}
+  for(const u of users){
+   const el=document.createElement("div");el.className="userrow";
+   el.innerHTML=`<div class="avatar">${esc(initials(u.display_name||u.email))}</div><div class="rowtext"><strong>${esc(u.display_name||u.email)}</strong><small>${esc(u.email)}</small></div>`;
+   el.onclick=async()=>{try{const id=await callRpc("create_direct_conversation",{target_user:u.id});await refreshChats();await openChat(id,u);}catch(e){alert(e.message);}};
+   $("searchresults").append(el);
+  }
+ }catch(e){say("searchmsg",e.message);}
+}
+async function renderMessage(m){
+ const mine=m.sender_id===me.id,el=document.createElement("div");el.className="msg"+(mine?" mine":"");
+ let body="";
+ if(m.content_type==="text")body=`<div>${esc(m.body)}</div>`;
+ else {const url=await signed(m.storage_path);if(m.content_type==="image")body=`<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="Shared image"></a>`;
+ else if(m.content_type==="video")body=`<video controls playsinline src="${url}"></video>`;
+ else body=`<audio controls src="${url}"></audio>`;}
+ body+=`<div class="time">${time(m.created_at)} ${mine?(m.read_at?"✓✓ Read":"✓ Sent"):""}</div>`;
+ if(mine)body+=`<button data-del="${m.id}" style="font-size:10px;padding:4px 7px;background:#68777d">Delete for everyone</button>`;
+ el.innerHTML=body;$("messages").append(el);
+}
+async function loadMessages(){
+ if(!active)return;
+ const {data,error}=await db.from("messages").select("*").eq("conversation_id",active.id).order("created_at").limit(250);
+ if(error){console.error(error);return;}
+ $("messages").replaceChildren();for(const m of data||[])await renderMessage(m);
+ $("messages").scrollTop=$("messages").scrollHeight;await markRead();
+}
+async function markRead(){
+ if(!active)return;
+ try{await callRpc("mark_conversation_read",{target_conversation:active.id});}
+ catch(error){console.warn("Read receipt:",error.message);}
+}
+async function openChat(id,user){
+ active={id};partner=user;$("app").classList.add("chat-open");say("partnername",user.display_name||user.email);say("presence",user.last_seen_at?"Last seen "+new Date(user.last_seen_at).toLocaleString():"Offline");
+ $("composer").classList.remove("hidden");await loadMessages();await refreshChats();await subscribeChat();
+}
+async function subscribeChat(){
+ if(channel)await db.removeChannel(channel);
+ channel=db.channel("conversation:"+active.id,{config:{private:true,presence:{key:me.id},broadcast:{self:false}}});
+ channel.on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+active.id},async p=>{
+  await renderMessage(p.new);$("messages").scrollTop=$("messages").scrollHeight;if(p.new.sender_id!==me.id)await markRead();
+ });
+ channel.on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages",filter:"conversation_id=eq."+active.id},loadMessages);
+ channel.on("postgres_changes",{event:"DELETE",schema:"public",table:"messages",filter:"conversation_id=eq."+active.id},loadMessages);
+ channel.on("broadcast",{event:"typing"},({payload})=>{if(payload.user_id!==me.id){say("typing",payload.typing?"Typing…":"");}});
+ channel.on("presence",{event:"sync"},()=>presence());
+ channel.subscribe(async status=>{if(status==="SUBSCRIBED"){await channel.track({user_id:me.id});presence();}});
+}
+function presence(){if(!channel)return;const others=Object.values(channel.presenceState()).flat().filter(x=>x.user_id!==me.id);say("presence",others.length?"● Online":"Offline · Last seen "+(partner?.last_seen_at?new Date(partner.last_seen_at).toLocaleString():"not available"));}
+async function send(payload){
+ const row={conversation_id:active.id,sender_id:me.id,content_type:payload.content_type,body:payload.body||null,storage_path:payload.storage_path||null};
+ const {error}=await db.from("messages").insert(row);if(error)alert("Could not send: "+error.message);
+}
+async function upload(file,type){
+ if(file.size>45*1024*1024){alert("Maximum file size is 45 MB.");return;}
+ const ext=(file.name.split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"").slice(0,8);
+ const path=`${active.id}/${me.id}/${crypto.randomUUID()}.${ext}`;
+ const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type||"application/octet-stream"});
+ if(error){alert(error.message);return;}await send({content_type:type,storage_path:path});
+}
+async function start(user){
+ me=user;
+ const {error}=await db.from("profiles").upsert({id:me.id,email:me.email,last_seen_at:new Date().toISOString()});
+ if(error)console.warn(error);
+ $("auth").classList.add("hidden");$("app").classList.remove("hidden");say("myemail",me.email);
+ await refreshChats();
+}
+$("signup").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value,display_name=$("displayname").value.trim();
+ if(password.length<8){say("authmsg","Use a password of at least 8 characters.");return;}
+ if(!display_name){say("authmsg","Enter your display name.");return;}
+ say("authmsg","Creating account…");
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name}}});
+ if(error){say("authmsg",error.message);return;}
+ if(data.session){await start(data.user);}else say("authmsg","Account created. Check your email to confirm, then log in.");
+};
+$("login").onclick=async()=>{
+ say("authmsg","Logging in…");const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){say("authmsg",error.message);return;}await start(data.user);
+};
+$("backbtn").onclick=()=>$("app").classList.remove("chat-open");
+$("logout").onclick=async()=>{if(channel)await db.removeChannel(channel);await db.auth.signOut();location.reload();};
+$("searchbtn").onclick=searchUser;$("usersearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchUser();});
+$("composer").onsubmit=async e=>{e.preventDefault();const body=$("text").value.trim();if(!body||!active)return;$("text").value="";await send({content_type:"text",body});};
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f||!active)return;await upload(f,f.type.startsWith("video/")?"video":"image");e.target.value="";};
+$("messages").onclick=async e=>{const id=e.target.dataset.del;if(!id||!confirm("Delete this message for everyone?"))return;const {error}=await db.from("messages").delete().eq("id",id);if(error)alert(error.message);};
+$("text").oninput=()=>{if(channel){channel.send({type:"broadcast",event:"typing",payload:{user_id:me.id,typing:true}});clearTimeout(typingTimer);typingTimer=setTimeout(()=>channel?.send({type:"broadcast",event:"typing",payload:{user_id:me.id,typing:false}}),900);}};
+$("record").onclick=async()=>{
+ if(!active){alert("Open a chat first.");return;}
+ if(recorder?.state==="recording"){recorder.stop();$("record").textContent="🎙";return;}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(blob.size)await upload(new File([blob],"voice.webm",{type:blob.type}),"audio");};
+ recorder.start();$("record").textContent="■";}catch(e){alert("Microphone permission needed: "+e.message);}
+};
+async function heartbeat(){if(!me)return;await db.from("profiles").update({last_seen_at:new Date().toISOString()}).eq("id",me.id);}
+setInterval(heartbeat,60000);
+window.addEventListener("pagehide",heartbeat);
+(async()=>{
+ if(SUPABASE_URL.startsWith("YOUR_")||SUPABASE_PUBLISHABLE_KEY.startsWith("YOUR_")){say("authmsg","Add your Supabase Project URL and Publishable Key in index.html first.");return;}
+ const {data}=await db.auth.getSession();if(data.session)await start(data.session.user);
+})();
+})();
+</script></body></html>
