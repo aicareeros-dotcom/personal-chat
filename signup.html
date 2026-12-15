@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080812"><title>Create account • VYBECHAT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="hero">
+      <div class="brand"><span class="brand-mark">V</span> VYBECHAT</div>
+      <div class="orbit"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Your people. Your space.</div>
+        <h1>Make every<br><span class="gradient-text">moment connect.</span></h1>
+        <p>A calmer, more expressive place to chat, share moments and stay close — wherever you are.</p>
+      </div>
+      <div class="hero-foot">PRIVATE CONVERSATIONS · REAL CONNECTIONS</div>
+    </section>
+    <section class="auth-side">
+      <form class="auth-card" id="signup-form">
+        <div class="card-kicker">Join the conversation</div>
+        <h2>Create account</h2>
+        <p class="sub">Create your VYBECHAT identity. We’ll email you a verification code.</p>
+        <label class="field"><span>Full name</span><input id="full-name" autocomplete="name" maxlength="60" placeholder="Your name" required></label>
+        <label class="field"><span>Username</span><input id="username" autocomplete="username" maxlength="20" placeholder="e.g. alex_07" pattern="[A-Za-z0-9_]{3,20}" required><small class="fine-print">3–20 letters, numbers or underscores. Your public handle will appear as @username.</small></label>
+        <label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required></label>
+        <label class="field"><span>Password</span><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <label class="field"><span>Confirm password</span><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required></label>
+        <button class="primary-btn" id="signup-button" type="submit">Create my account</button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="switch-line">Already have an account? <a href="login.html">Log in</a></p>
+        <p class="fine-print">By creating an account, you agree to use VYBECHAT respectfully. Never share your password or email verification code.</p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080812"><title>Verify email • VYBECHAT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="hero">
+      <div class="brand"><span class="brand-mark">V</span> VYBECHAT</div>
+      <div class="orbit"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">One quick security check</div>
+        <h1>Almost<br><span class="gradient-text">connected.</span></h1>
+        <p>Verify your email to protect your account and get started with your VYBECHAT community.</p>
+      </div>
+      <div class="hero-foot">PRIVATE CONVERSATIONS · REAL CONNECTIONS</div>
+    </section>
+    <section class="auth-side">
+      <form class="auth-card" id="verify-form">
+        <div class="card-kicker">Email verification</div>
+        <h2>Check your inbox</h2>
+        <p class="sub">Enter the 6-digit code sent to the email address you registered with.</p>
+        <label class="field"><span>Email address</span><input id="verify-email" type="email" autocomplete="email" required placeholder="you@gmail.com"></label>
+        <label class="field"><span>6-digit verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000"></label>
+        <button class="primary-btn" id="verify-button" type="submit">Verify email</button>
+        <button class="secondary-btn" id="resend-button" type="button" style="width:100%;margin-top:12px">Resend code</button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="switch-line"><a href="signup.html">Back to create account</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
