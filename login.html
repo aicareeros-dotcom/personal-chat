@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080812"><title>Log in • VYBECHAT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="hero">
+      <div class="brand"><span class="brand-mark">V</span> VYBECHAT</div>
+      <div class="orbit"></div>
+      <div class="hero-copy">
+        <div class="eyebrow">Good to see you again</div>
+        <h1>Your world<br><span class="gradient-text">is one chat away.</span></h1>
+        <p>Pick up where you left off. Your conversations and community are waiting.</p>
+      </div>
+      <div class="hero-foot">PRIVATE CONVERSATIONS · REAL CONNECTIONS</div>
+    </section>
+    <section class="auth-side">
+      <form class="auth-card" id="login-form">
+        <div class="card-kicker">Welcome back</div>
+        <h2>Log in</h2>
+        <p class="sub">Use your unique VYBECHAT username and password.</p>
+        <label class="field"><span>Username</span><input id="login-username" autocomplete="username" placeholder="@your_username" required></label>
+        <label class="field"><span>Password</span><input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <button class="primary-btn" id="login-button" type="submit">Log in to VYBECHAT</button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="switch-line">New to VYBECHAT? <a href="signup.html">Create an account</a></p>
+        <p class="fine-print">Username login is completed through a secure server function; email addresses are not exposed to other users.</p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090914"><title>VYBECHAT — Messages</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+<div class="app-shell">
+  <aside class="rail"><a class="brand" href="index.html"><span class="brand-mark">V</span><span>VYBECHAT</span></a><button class="rail-btn active" title="Chats" aria-label="Chats">▤</button><button class="rail-btn" id="open-search" title="Find people" aria-label="Find people">⌕</button><button class="rail-btn" id="profile-open" title="Profile" aria-label="Profile">◉</button><div class="rail-spacer"></div><button class="rail-btn" id="theme-info" title="About">✦</button><button class="rail-btn" id="logout-button" title="Log out">↗</button></aside>
+  <aside class="sidebar">
+    <div class="sidebar-head"><div><div class="eyebrow">YOUR SPACE</div><h1>Messages<span class="live-dot"></span></h1></div><button class="icon-btn" id="new-chat" title="New chat">＋</button></div>
+    <div class="search-wrap"><span>⌕</span><input id="people-search" placeholder="Search @username or chats…" autocomplete="off"></div>
+    <div class="side-tabs"><button class="tab active" data-filter="all">All chats</button></div>
+    <div class="section-label">RECENT CONVERSATIONS</div><div id="chat-list" class="chat-list"><div class="empty-side">Loading your conversations…</div></div>
+    <div class="sidebar-footer"><div class="my-avatar" id="my-avatar">V</div><div class="my-info"><strong id="my-name">Loading…</strong><span id="my-handle">@member</span></div><button class="icon-btn small" id="profile-open-2" title="Edit profile">⚙</button></div>
+  </aside>
+  <main class="chat-area">
+    <section id="welcome-screen" class="welcome-screen"><div class="welcome-orb"></div><div class="welcome-logo">V</div><div class="eyebrow">A LITTLE CLOSER, EVERY DAY</div><h2>Your people.<br><span class="gradient-text">Your kind of connection.</span></h2><p>Choose a conversation or find someone by their unique @username to start a new one.</p><button class="primary-btn welcome-cta" id="welcome-new-chat">Start a conversation <span>↗</span></button><div class="welcome-pills"><span>✦ Private chats</span><span>◉ Live presence</span><span>⌁ Share moments</span></div></section>
+    <section id="conversation-screen" class="conversation-screen hidden">
+      <header class="conversation-head"><button class="back-btn" id="back-to-list">‹</button><div class="person-avatar" id="peer-avatar">V</div><div class="peer-meta"><strong id="peer-name">Conversation</strong><span id="peer-handle">@username</span></div><div class="head-actions"><button class="icon-btn" id="audio-call" title="Audio call">☎</button><button class="icon-btn" id="video-call" title="Video call">▣</button><button class="icon-btn" id="peer-details" title="Details">⋯</button></div></header>
+      <div class="message-scroll" id="message-scroll"><div id="messages" class="messages"></div></div>
+      <div class="composer-wrap"><div id="attachment-preview" class="attachment-preview hidden"></div><form id="message-form" class="composer"><label class="attach-btn" title="Attach photo or video">＋<input id="file-input" type="file" accept="image/*,video/*" hidden></label><textarea id="message-input" rows="1" placeholder="Write a message…" maxlength="5000"></textarea><button type="submit" class="send-btn" id="send-button" title="Send message">➤</button></form><div class="composer-note">Enter to send · Shift + Enter for a new line</div></div>
+    </section>
+    <section id="search-screen" class="search-screen hidden"><div class="search-top"><button class="back-btn" id="close-search">‹</button><div><div class="eyebrow">DISCOVER YOUR PEOPLE</div><h2>Find someone new.</h2></div></div><div class="search-large"><span>⌕</span><input id="discover-input" placeholder="Search by @username…" autocomplete="off"></div><div class="section-label">PEOPLE</div><div id="search-results" class="people-results"><p class="muted">Enter a username to find people on VYBECHAT.</p></div></section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<div id="profile-modal" class="modal hidden"><div class="modal-card"><button class="modal-close" data-close="profile-modal">×</button><div class="eyebrow">YOUR IDENTITY</div><h2>Edit profile</h2><div class="profile-edit-avatar" id="profile-preview">V</div><label class="upload-avatar">Change profile photo<input type="file" id="avatar-input" accept="image/*" hidden></label><label class="field"><span>Display name</span><input id="profile-name" maxlength="60"></label><label class="field"><span>Username</span><input id="profile-username" disabled></label><button class="primary-btn" id="save-profile">Save changes</button><p class="form-message" id="profile-message"></p></div></div>
+<div id="call-modal" class="modal hidden"><div class="call-card"><button class="modal-close" data-close="call-modal">×</button><div class="call-avatar" id="call-avatar">V</div><h2 id="call-title">Calling…</h2><p id="call-status">Connecting securely</p><div class="video-stage"><video id="remote-video" autoplay playsinline></video><video id="local-video" autoplay playsinline muted></video></div><div class="call-controls"><button id="mute-call" class="call-control">♩</button><button id="end-call" class="call-control end">×</button><button id="toggle-video" class="call-control">▣</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js"></script>
+</body></html>
